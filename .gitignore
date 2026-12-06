@@ -1,0 +1,12 @@
+*.blend
+*.blend[0-9]*
+*.exr
+*.hdr
+*.zip
+*.part
+__pycache__/
+node_modules/
+.env
+.env.*
+local-assets/
+renders/full-resolution/
