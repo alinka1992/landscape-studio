@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "layers": [
+    {
+      "id": "maple-trunk",
+      "version": "20261208-trunk-preview1",
+      "file": "web-assets/elements/maple_trunk_v12_preview.glb",
+      "replace": [
+        "Acer palmatum — trunk"
+      ],
+      "label": "Ствол клёна · промежуточное превью"
+    }
+  ]
+}
