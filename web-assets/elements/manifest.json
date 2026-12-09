@@ -3,13 +3,13 @@
   "layers": [
     {
       "id": "maple",
-      "version": "20261209-acer-v13",
-      "file": "web-assets/elements/acer_v13_tiered.glb",
+      "version": "20261209-acer-v14-master",
+      "file": "web-assets/elements/acer_v14_bonsai.glb",
       "replace": [
         "Acer palmatum — trunk",
         "Acer palmatum — crown"
       ],
-      "label": "Клён V13 · ярусное ветвление"
+      "label": "Клён V14 · раскидистый бонсай"
     }
   ]
 }
