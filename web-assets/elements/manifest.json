@@ -2,13 +2,14 @@
   "schema": 1,
   "layers": [
     {
-      "id": "maple-trunk",
-      "version": "20261208-trunk-preview1",
-      "file": "web-assets/elements/maple_trunk_v12_preview.glb",
+      "id": "maple",
+      "version": "20261209-acer-v13",
+      "file": "web-assets/elements/acer_v13_tiered.glb",
       "replace": [
-        "Acer palmatum — trunk"
+        "Acer palmatum — trunk",
+        "Acer palmatum — crown"
       ],
-      "label": "Ствол клёна · промежуточное превью"
+      "label": "Клён V13 · ярусное ветвление"
     }
   ]
 }
