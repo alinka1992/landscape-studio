@@ -22,9 +22,9 @@ try{
  new ResizeObserver(resize).observe($('stage'));$('quality').onchange=resize;resize();
  const draco=new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/libs/draco/gltf/').setWorkerLimit(2);
  const loader=new GLTFLoader().setDRACOLoader(draco);let model;
- const path='web-assets/elements/acer_v14_bonsai.glb?v=20261209-acer-v14-master';
+ const path='web-assets/elements/acer_v15_garden.glb?v=20261209-acer-v14-master';
  const progress=e=>{$('status').textContent='Загрузка отдельного клёна: '+(e.loaded/1048576).toFixed(1)+' МБ'+(e.total?' / '+(e.total/1048576).toFixed(1)+' МБ':'')};
- try{model=(await loader.loadAsync(path,progress)).scene}catch(e){model=(await loader.loadAsync('https://raw.githubusercontent.com/alinka1992/landscape-studio/main/web-assets/elements/acer_v14_bonsai.glb',progress)).scene}
+ try{model=(await loader.loadAsync(path,progress)).scene}catch(e){model=(await loader.loadAsync('https://raw.githubusercontent.com/alinka1992/landscape-studio/main/web-assets/elements/acer_v15_garden.glb',progress)).scene}
  scene.add(model);model.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(model);if(box.isEmpty())throw Error('Пустая геометрия');const center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());
  const sphere=box.getBoundingSphere(new THREE.Sphere());const radius=sphere.radius;
  function reset(){const fov=THREE.MathUtils.degToRad(camera.fov);const a=Math.min(fov/2,Math.atan(Math.tan(fov/2)*camera.aspect));const dist=radius/Math.sin(a)*1.12;controls.target.copy(center);camera.position.copy(center).add(new THREE.Vector3(.65,.27,1).normalize().multiplyScalar(dist));controls.minDistance=radius*.12;controls.maxDistance=radius*12;controls.update()}
