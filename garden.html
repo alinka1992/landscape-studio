@@ -95,7 +95,7 @@ async function refreshElements(){
    if(!entry.id||!entry.version||!entry.file||!Array.isArray(entry.replace)){failures++;continue}
    present.add(entry.id);const file=low&&entry.lowFile&&(!entry.lowVersion||entry.lowVersion===entry.version)?entry.lowFile:entry.file;
    const signature=entry.version+'|'+file;const previous=elementLayers.get(entry.id);
-   if(previous?.signature===signature)continue;
+   if(previous?.signature===signature){if(JSON.stringify(previous.replace)!==JSON.stringify(entry.replace)&&entry.replace.every(n=>baseByName.has(n))){previous.replace=entry.replace;updates++}continue;}
    try{
     if(!entry.replace.every(n=>baseByName.has(n)))throw Error('base object missing: '+entry.replace.filter(n=>!baseByName.has(n)).join(', '));
     const u=new URL(file,location.href);if(u.origin!==location.origin)throw Error('external element');

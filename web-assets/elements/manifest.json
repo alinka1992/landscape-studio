@@ -3,19 +3,19 @@
   "layers": [
     {
       "id": "maple",
-      "version": "20261209-acer-v14-master",
-      "file": "web-assets/elements/acer_v14_bonsai.glb",
+      "version": "v16-branch",
+      "file": "web-assets/elements/acer_v16.glb",
       "replace": [
         "Acer palmatum — trunk",
         "Acer palmatum — crown"
       ],
-      "label": "Клён V14 · раскидистый бонсай",
-      "lowFile": "web-assets/lite/acer_v14_bonsai.glb",
-      "lowVersion": "20261209-acer-v14-master"
+      "label": "Клён · V16",
+      "lowFile": "web-assets/lite/acer_v16.glb",
+      "lowVersion": "v16-branch"
     },
     {
       "id": "tea-architecture",
-      "version": "20261215-aligned-architecture",
+      "version": "20261215-aligned-clean-v16",
       "file": "web-assets/elements/tea_house_architecture.glb",
       "replace": [
         "Bamboo grove 03",
@@ -431,11 +431,39 @@
         "V12.5 welt | V03 sofa cushion 2_2 perimeter",
         "V12.5 welt | V03 sofa cushion 3_0 perimeter",
         "V12.5 welt | V03 sofa cushion 3_1 perimeter",
-        "V12.5 welt | V03 sofa cushion 3_2 perimeter"
+        "V12.5 welt | V03 sofa cushion 3_2 perimeter",
+        "V12.5 sofa foot 0_0",
+        "V12.5 sofa foot 0_1",
+        "V12.5 sofa foot 0_2",
+        "V12.5 sofa foot 0_3",
+        "V12.5 sofa foot 1_0",
+        "V12.5 sofa foot 1_1",
+        "V12.5 sofa foot 1_2",
+        "V12.5 sofa foot 1_3",
+        "V12.5 sofa foot 2_0",
+        "V12.5 sofa foot 2_1",
+        "V12.5 sofa foot 2_2",
+        "V12.5 sofa foot 2_3",
+        "V12.5 sofa foot 3_0",
+        "V12.5 sofa foot 3_1",
+        "V12.5 sofa foot 3_2",
+        "V12.5 sofa foot 3_3",
+        "V12.5 table recessed plinth 0",
+        "V12.5 table recessed plinth 1",
+        "V12.5 table recessed plinth 2",
+        "V12.5 table recessed plinth 3",
+        "V12.5 welt | V08 upholstered pillow 0_0",
+        "V12.5 welt | V08 upholstered pillow 0_1",
+        "V12.5 welt | V08 upholstered pillow 1_0",
+        "V12.5 welt | V08 upholstered pillow 1_1",
+        "V12.5 welt | V08 upholstered pillow 2_0",
+        "V12.5 welt | V08 upholstered pillow 2_1",
+        "V12.5 welt | V08 upholstered pillow 3_0",
+        "V12.5 welt | V08 upholstered pillow 3_1"
       ],
       "label": "Чайный домик · три чайные зоны · выровненные стены",
       "lowFile": "web-assets/lite/tea_house_architecture.glb",
-      "lowVersion": "20261215-aligned-architecture"
+      "lowVersion": "20261215-aligned-clean-v16"
     },
     {
       "id": "koi-pond",
@@ -491,7 +519,7 @@
         "V09 side garden tree — rooted trunk and branches"
       ],
       "label": "Камни у берега · мох",
-      "lowFile": "web-assets/lite/planting.glb",
+      "lowFile": "web-assets/lite/cascade.glb",
       "lowVersion": "20261215-shoreline-rocks",
       "lowParts": [
         {
@@ -505,6 +533,18 @@
           "version": "1",
           "replace": [],
           "file": "web-assets/lite/bamboo.glb"
+        },
+        {
+          "id": "bank",
+          "file": "web-assets/lite/bank.glb",
+          "version": "1",
+          "replace": []
+        },
+        {
+          "id": "grasses",
+          "file": "web-assets/lite/grasses.glb",
+          "version": "1",
+          "replace": []
         }
       ]
     },
@@ -520,6 +560,12 @@
       "file": "web-assets/lite/tsuki.glb",
       "replace": [],
       "version": "1"
+    },
+    {
+      "id": "understory",
+      "file": "web-assets/elements/understory.glb",
+      "version": "1",
+      "replace": []
     }
   ]
 }
