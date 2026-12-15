@@ -11,14 +11,14 @@ nav{flex-wrap:wrap;justify-content:start;gap:8px}footer{padding:24px 0 32px;flex
 @media(max-width:740px){main{width:100%}header,footer{padding-inline:5%}header{height:80px}img{height:auto;aspect-ratio:1.6}figcaption{font-size:24px;padding:36px 5% 4%}footer{gap:24px;padding-top:16px}nav{gap:0}button{font-size:14px;padding:12px 9px}.actions{width:100%;justify-content:start}small{font-size:8px;letter-spacing:.12em}}
 </style></head>
 <body><main><header><small>LANDSCAPE STUDIO</small><h1>Чайный сад</h1></header>
-<figure><img id="scene" src="web-assets/lite/view4.jpg?v=16" alt="Клён на берегу пруда" fetchpriority="high"><figcaption aria-live="polite">Клён</figcaption></figure>
+<figure><img id="scene" src="web-assets/lite/view4.jpg?v=17" alt="Клён на берегу пруда" fetchpriority="high"><figcaption aria-live="polite">Клён</figcaption></figure>
 <footer><nav aria-label="Ракурсы сада"></nav><div class="actions"><a class="primary" href="garden.html?cam=4">Открыть 3D</a><a href="garden.html?hd=1&cam=4">3D в HD</a></div></footer></main>
 <script>
 const shots=[[4,'Клён'],[2,'Водоём'],[5,'Чайная комната']];
 const nav=document.querySelector('nav'),img=document.querySelector('img'),caption=document.querySelector('figcaption');
 let current=0;
 function select(i){current=(i+shots.length)%shots.length;const [k,name]=shots[current];
- img.src='web-assets/lite/view'+k+'.jpg?v=16';img.alt=name;caption.textContent=name;
+ img.src='web-assets/lite/view'+k+'.jpg?v='+(k===4?'17':'16');img.alt=name;caption.textContent=name;
  document.querySelectorAll('a').forEach(a=>{const url=new URL(a.href);url.searchParams.set('cam',k);a.href=url.href});
  Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===current))}
 shots.forEach(([k,name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>select(i);nav.append(b)});

@@ -3,13 +3,15 @@
   "layers": [
     {
       "id": "maple",
-      "version": "20261215-acer-v15-separated",
-      "file": "web-assets/elements/acer_v15_garden.glb",
+      "version": "20261215-acer-v17",
+      "file": "web-assets/elements/acer_v17_hd.glb",
       "replace": [
         "Acer palmatum — trunk",
         "Acer palmatum — crown"
       ],
-      "label": "Клён · обновлённая посадка"
+      "label": "Клён V17 · черешки и кора",
+      "lowFile": "web-assets/elements/acer_v17_lite.glb",
+      "lowVersion": "20261215-acer-v17"
     },
     {
       "id": "tea-architecture",
