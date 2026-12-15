@@ -13,7 +13,7 @@
     },
     {
       "id": "tea-architecture",
-      "version": "20261215-tea-house-architecture",
+      "version": "20261215-tea-atelier-interior",
       "file": "web-assets/elements/tea_house_architecture.glb",
       "replace": [
         "V03 balcony bronze cap",
@@ -359,7 +359,7 @@
         "V11 upper left warm interior.004",
         "V11 upper left warm interior.005"
       ],
-      "label": "Чайный домик · архитектура"
+      "label": "Чайный домик · детализированный интерьер"
     }
   ]
 }
