@@ -10,7 +10,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {installKoi,updateKoi} from './web-assets/tea-koi.js?v=20261215-koi2';
+
 import {applyWebMaterials} from './web-assets/v12-web-materials.js?v=20261215-water2';
 const $=id=>document.getElementById(id);
 const MODEL='web-assets/courtyard_v12_web_fixed.glb?v=20261208-repair1';
@@ -100,8 +100,13 @@ async function refreshElements(){
     catch(e){gltf=await loader.loadAsync(u.href);}
     const obj=gltf.scene;if(entry.id!=='natural-garden'&&entry.id!=='koi-pond')await applyWebMaterials(obj,{water:false});obj.name='element:'+entry.id;
     obj.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
-    if(entry.id==='koi-pond'){window.courtyardKoiCount=installKoi(obj);updateKoi(obj,performance.now()/1000)}
-    root.add(obj);elementLayers.set(entry.id,{obj,signature,replace:entry.replace,label:entry.label||entry.id});
+    if(entry.id==='koi-pond'){
+     const fish=[];obj.traverse(o=>{if(Array.isArray(o.userData?.koi_path))fish.push(o)});
+     for(const o of fish)o.removeFromParent();
+     window.courtyardKoiCount=0;window.courtyardFishRemoved=fish.length;
+     trimOutsideFoundation(obj);
+    }
+    root.add(obj);elementLayers.set(entry.id,{obj,signature,replace:entry.replace,label:entry.id==='koi-pond'?'Пруд · без рыб':entry.label||entry.id});
     syncBaseVisibility();if(previous)disposeElement(previous.obj);
     window.courtyardElements.loads++;window.courtyardElements.versions[entry.id]=entry.version;updates++;
    }catch(e){failures++;window.courtyardElements.errors.push(String(e));console.warn('Element '+entry.id,e)}
@@ -118,62 +123,85 @@ setInterval(refreshElements,30000);
 loader.load(MODEL,async gltf=>{try{root=gltf.scene;$('status').textContent='Перенос PBR-материалов…';const report=await applyWebMaterials(root);scene.add(root);indexBase(gltf);hideObsoleteTrees();installGardenWaterCorrection(root);const seen=new Set();root.traverse(o=>{if(o.isMesh){o.castShadow=!o.userData.webWater;o.receiveShadow=!o.userData.webWater;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m)continue;if(m.transmission>0.5)o.castShadow=false;if(seen.has(m))continue;seen.add(m);if(m.emissive&&m.emissive.getHex()!==0)emissives.push([m,m.emissiveIntensity]);if(m.transmission>0.5)o.castShadow=false;}}if(o.isLight)originalLights.push([o,o.intensity]);});cams=gltf.cameras;setMode(mode);choose(4);$('fill').style.width='100%';$('status').textContent='3D-модель загружена · '+gardenViews.length+' камер · PBR '+report.materials+(report.errors.length?' · ошибки '+report.errors.length:'');window.courtyardReady=true;refreshElements();}catch(e){$('status').textContent='Ошибка PBR: '+e.message;console.error(e)}},e=>{$('status').textContent='Загрузка 3D: '+(e.loaded/1048576).toFixed(1)+' МБ'+(e.total?' / '+(e.total/1048576).toFixed(1)+' МБ':'');if(e.total)$('fill').style.width=(e.loaded/e.total*100)+'%'},e=>{$('status').textContent='Ошибка загрузки 3D: '+(e.message||e.error||e.type||'неизвестная ошибка');console.error(e)});
 renderer.domElement.addEventListener('webglcontextlost',e=>{$('status').textContent='Потерян контекст WebGL. Перезагрузи страницу.'});
 
-let gardenPond=null;
-const wakeTime={value:0}, wakeFish={value:Array.from({length:7},()=>new THREE.Vector4(100,100,0,0))},
- wakeDir={value:Array.from({length:7},()=>new THREE.Vector2(1,0))};
+let gardenPond=null, wallFilm=null, wallFlowNormal=null;
+const wakeTime={value:0};
+const outerFoundationPlane=new THREE.Plane(new THREE.Vector3(-1,0,0),8.18);
+function trimOutsideFoundation(obj){
+ renderer.localClippingEnabled=true;
+ obj.traverse(o=>{
+  if(!o.isMesh)return;
+  for(const m of Array.isArray(o.material)?o.material:[o.material]){
+   if(!m)continue;m.clippingPlanes=[outerFoundationPlane];m.clipShadows=true;m.needsUpdate=true;
+  }
+ });
+}
+function installWallFilm(root){
+ const old=[];root.traverse(o=>{
+  if(o.isMesh&&/cascading water ribbons|irregular waterfall stream filaments|splash microdroplets/i.test(o.name.replace(/_/g,' ')))old.push(o)
+ });
+ for(const o of old){o.visible=false;o.userData.webWater=true}
+ const ny=420,nz=90,positions=[],uv=[],indices=[];
+ for(let j=0;j<=nz;j++){
+  const u=j/nz,z=-.110+4.31*u;
+  for(let i=0;i<=ny;i++){
+   const y=-8.12+14.70*i/ny;
+   const x=7.766-.069*Math.exp(-u*30)+.0015*Math.sin(y*37+z*2.9)+.0008*Math.sin(y*71-z*8);
+   positions.push(x,z,-y);uv.push((y+8.12)/14.7,(z+.11)/4.31);
+  }
+ }
+ for(let j=0;j<nz;j++)for(let i=0;i<ny;i++){
+  const k=j*(ny+1)+i;indices.push(k,k+ny+1,k+ny+2,k,k+ny+2,k+1);
+ }
+ const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geometry.setIndex(indices);geometry.computeVertexNormals();
+ // Small anisotropic normal variation, translated down the wall continuously.
+ const N=128,data=new Uint8Array(N*N*4);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const u=x/N*2*Math.PI,v=y/N*2*Math.PI;
+  const dx=.065*Math.sin(7*u+v+.9*Math.sin(3*u-2*v))+.035*Math.sin(13*u-2*v);
+  const dy=.018*Math.sin(3*v+4*u)+.012*Math.cos(5*v-9*u);
+  const n=1/Math.hypot(dx,dy,1),k=4*(y*N+x);
+  data[k]=Math.round(127.5*(1+dx*n));data[k+1]=Math.round(127.5*(1+dy*n));data[k+2]=Math.round(127.5*(1+n));data[k+3]=255;
+ }
+ wallFlowNormal=new THREE.DataTexture(data,N,N,THREE.RGBAFormat);
+ wallFlowNormal.wrapS=wallFlowNormal.wrapT=THREE.RepeatWrapping;
+ wallFlowNormal.repeat.set(18,2.4);wallFlowNormal.magFilter=THREE.LinearFilter;wallFlowNormal.minFilter=THREE.LinearMipmapLinearFilter;wallFlowNormal.generateMipmaps=true;wallFlowNormal.needsUpdate=true;
+ const material=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.024,metalness:0,transmission:.94,ior:1.333,thickness:.006,normalMap:wallFlowNormal,normalScale:new THREE.Vector2(.45,.32),side:THREE.FrontSide,envMapIntensity:1.0});
+ wallFilm=new THREE.Mesh(geometry,material);wallFilm.name='Continuous descending water film';wallFilm.userData.webWater=true;wallFilm.castShadow=false;wallFilm.receiveShadow=false;root.add(wallFilm);
+ // Visible origin under the stone coping; a slim dark distributor lip.
+ const lip=new THREE.Mesh(new THREE.BoxGeometry(.115,.052,14.77),new THREE.MeshStandardMaterial({color:0x303732,roughness:.4}));
+ lip.position.set(7.751,4.225,.77);lip.name='Water film distributor';root.add(lip);
+ window.courtyardWaterFilmReport={vertices:positions.length/3,legacyHidden:old.length,downwardSpeed:1.10};
+}
 function installGardenWaterCorrection(root){
- window.courtyardWaterReport={mode:'calm',shader:'not found',surfaceCount:0};
+ window.courtyardWaterReport={mode:'mirror pond without fish',shader:'not found',surfaceCount:0};
  root.traverse(o=>{
   if(o.isMesh && /waterfall (dark stone|stone panels)|wet streaked waterfall stone/i.test(o.name.replace(/_/g,' '))){
-   for(const m of Array.isArray(o.material)?o.material:[o.material]){
-    if(m?.color)m.color.setRGB(.075,.085,.081);
-   }
+   for(const m of Array.isArray(o.material)?o.material:[o.material])if(m?.color)m.color.setRGB(.075,.085,.081);
   }
+  if(o.isMesh&&/site foundation/i.test(o.name.replace(/_/g,' ')))trimOutsideFoundation(o);
   const m=o.material;
   if(!m?.uniforms||!o.userData?.webWater)return;
-  // Old planar-reflector fallback must also stay still.
   if(!m.uniforms.tRefractionMap){
     if(m.uniforms.tDiffuse&&m.fragmentShader?.includes('*.0018')){
-      m.fragmentShader=m.fragmentShader.replace('*.0018','*.00006');
-      m.needsUpdate=true;
+      m.fragmentShader=m.fragmentShader.replace('*.0018','*.000025');m.needsUpdate=true;
       window.courtyardWaterReport.shader='calm reflection fallback';
     }
     return;
   }
   const pattern=/vec3 normal\s*=\s*normalize\(\s*vec3\(\s*normalColor\.r\s*\*\s*2\.0\s*-\s*1\.0,\s*normalColor\.b,\s*normalColor\.g\s*\*\s*2\.0\s*-\s*1\.0\s*\)\s*\)\s*;/;
-  if(!pattern.test(m.fragmentShader)){
-    console.warn('Pond shader not matched; original retained');
-    window.courtyardWaterReport.shader='unmatched';
-    return;
-  }
-  Object.assign(m.uniforms,{teaWakeTime:wakeTime,teaWakeFish:wakeFish,teaWakeDir:wakeDir});
-  m.fragmentShader='uniform float teaWakeTime;\nuniform vec4 teaWakeFish[7];\nuniform vec2 teaWakeDir[7];\n'+m.fragmentShader.replace(pattern,"\n  vec2 pondP=(cameraPosition-vToEye).xz;\n  float t=teaWakeTime;\n  // Quiet, almost flat freshwater. No tiled normals or repeating grid of waves.\n  vec2 gradient=vec2(0.0015*sin(pondP.y*1.9-t*.39),0.0018*cos(pondP.x*1.4+t*.31));\n  // Localised V-shaped wakes, fading quickly with distance and fish depth.\n  for(int j=0;j<7;j++){\n    vec2 delta=pondP-teaWakeFish[j].xy;\n    float strength=teaWakeFish[j].z;\n    vec2 dir=teaWakeDir[j];\n    float back=-dot(delta,dir);\n    float side=dot(delta,vec2(-dir.y,dir.x));\n    float b=max(back,0.0);\n    float spread=.07+.30*b;\n    float arm=abs(side)-spread;\n    float window=smoothstep(.03,.16,b)*(1.0-smoothstep(.72,1.30,b));\n    float falloff=exp(-arm*arm/.012-b*1.8);\n    float waves=sin(b*17.0-t*2.7+teaWakeFish[j].w);\n    gradient+=.016*strength*window*falloff*waves*(dir*.35+sign(side)*vec2(-dir.y,dir.x));\n    // Very small capillary rings appear only immediately around a surfacing fish.\n    float dist=length(delta);\n    float rings=cos(dist*27.0-t*3.2);\n    float ringMask=exp(-dist*5.5)*smoothstep(.025,.10,dist);\n    gradient+=.012*strength*strength*ringMask*rings*delta/max(dist,.025);\n  }\n  // Restrict visible waterfall motion to a narrow strip at the eastern wall.\n  float edge=max(0.0,7.71-pondP.x);\n  float mask=exp(-edge*13.0)*smoothstep(-.03,.025,edge);\n  gradient.x+=.014*mask*sin(edge*40.0-t*4.8+1.4*sin(pondP.y*2.0));\n  gradient.y+=.004*mask*cos(pondP.y*17.0+t*1.3);\n  vec3 normal=normalize(vec3(gradient.x,1.0,gradient.y));\n");
-  // Water2 r172: preserve the two real render passes; reduce refraction distortion.
-  m.fragmentShader=m.fragmentShader.replace(/coord\.z\s*\*\s*normal\.xz\s*\*\s*(?:0\.05|0\.016)/,'coord.z * normal.xz * 0.008');
-  m.uniforms.color.value.set(0xfcfdf9);
-  m.uniforms.reflectivity.value=.0204;
+  if(!pattern.test(m.fragmentShader)){window.courtyardWaterReport.shader='unmatched';return}
+  m.uniforms.teaWakeTime=wakeTime;
+  m.fragmentShader='uniform float teaWakeTime;\n'+m.fragmentShader.replace(pattern,"\n  vec2 pondP=(cameraPosition-vToEye).xz;\n  float t=teaWakeTime;\n  vec2 gradient=vec2(0.00035*sin(pondP.y*1.9-t*.39),0.00040*cos(pondP.x*1.4+t*.31));\n  float edge=max(0.0,7.71-pondP.x);\n  float mask=exp(-edge*18.0)*smoothstep(-.03,.025,edge);\n  gradient.x+=.006*mask*sin(edge*40.0-t*4.8+1.4*sin(pondP.y*2.0));\n  gradient.y+=.0015*mask*cos(pondP.y*17.0+t*1.3);\n  vec3 normal=normalize(vec3(gradient.x,1.0,gradient.y));\n");
+  m.fragmentShader=m.fragmentShader.replace(/coord\.z\s*\*\s*normal\.xz\s*\*\s*(?:0\.05|0\.016)/,'coord.z * normal.xz * 0.004');
+  m.uniforms.color.value.set(0xfcfdf9);m.uniforms.reflectivity.value=.035;
   m.needsUpdate=true;gardenPond=o;
-  window.courtyardWaterReport.shader='calm reflection + refraction';
-  window.courtyardWaterReport.surfaceCount++;
+  window.courtyardWaterReport.shader='mirror reflection + refraction';window.courtyardWaterReport.surfaceCount++;
  });
+ installWallFilm(root);
 }
-function updateGardenFish(t){
- const obj=elementLayers.get('koi-pond')?.obj, fish=obj?.userData?.koiSwimming||[];
- const fresh=fish.length&&Number.isFinite(fish[0].o.userData.koi_rise);
- updateKoi(obj,fresh?t:t/1.6);
+function updateGardenWater(t){
  wakeTime.value=t;
- for(let i=0;i<7;i++){
-  const f=fish[i],v=wakeFish.value[i];
-  if(!f){v.set(100,100,0,0);continue}
-  const {o,path}=f;
-  const [cx,cy,rx,ry,z,T,phase]=path, a=(fresh?t:t/1.6)*Math.PI*2/T+phase;
-  const rise=Number.isFinite(o.userData.koi_rise)?o.userData.koi_rise:0.10;
-  o.position.y=z+rise*Math.pow(Math.max(0,Math.sin(a+(o.userData.koi_rise_phase||i*1.2))),8);
-  const surfaceDepth=Math.max(0,-.10-o.position.y);
-  const strength=THREE.MathUtils.clamp(1-surfaceDepth/.29,0,1)*.70;
-  v.set(o.position.x,o.position.z,strength,i*1.7);
-  wakeDir.value[i].set(-rx*Math.sin(a),-ry*Math.cos(a)).normalize();
- }
+ if(wallFlowNormal)wallFlowNormal.offset.y=(t*1.10/4.31*2.4)%1;
 }
 
 function updateFallSpray(t){
@@ -182,5 +210,5 @@ function updateFallSpray(t){
  if(!layer.userData.sprayNodes){const a=[];layer.traverse(o=>{if(Number.isFinite(o.userData?.spray_phase))a.push(o)});layer.userData.sprayNodes=a}
  for(const o of layer.userData.sprayNodes){const u=(t*3.1+o.userData.spray_phase)%1;o.position.x=-.15*u-(o.userData.spray_base_x||0);o.position.y=.34*u*(1-u)-(o.userData.spray_base_z||0)}
 }
-function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta());if(walking){const dir=camera.getWorldDirection(new THREE.Vector3());dir.y=0;dir.normalize();const right=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0));let a=0,b=0;if(keys.has('KeyW')||keys.has('ArrowUp'))a++;if(keys.has('KeyS')||keys.has('ArrowDown'))a--;if(keys.has('KeyD')||keys.has('ArrowRight'))b++;if(keys.has('KeyA')||keys.has('ArrowLeft'))b--;camera.position.addScaledVector(dir,a*dt*2).addScaledVector(right,b*dt*2)}else controls.update();updateGardenFish(performance.now()/1000);updateFallSpray(performance.now()/1000);renderer.render(scene,camera)}frame();
+function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta());if(walking){const dir=camera.getWorldDirection(new THREE.Vector3());dir.y=0;dir.normalize();const right=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0));let a=0,b=0;if(keys.has('KeyW')||keys.has('ArrowUp'))a++;if(keys.has('KeyS')||keys.has('ArrowDown'))a--;if(keys.has('KeyD')||keys.has('ArrowRight'))b++;if(keys.has('KeyA')||keys.has('ArrowLeft'))b--;camera.position.addScaledVector(dir,a*dt*2).addScaledVector(right,b*dt*2)}else controls.update();updateGardenWater(performance.now()/1000);updateFallSpray(performance.now()/1000);renderer.render(scene,camera)}frame();
 </script></body></html>
