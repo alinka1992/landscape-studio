@@ -47,7 +47,7 @@ export function installFallMotion(root){
   m.onBeforeCompile=s=>{
    s.uniforms.teaFlowTime=u;
    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float teaFlowTime;');
-   s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+(splash?'transformed.y += 0.018 * sin(position.z*17.3+position.x*21.1-teaFlowTime*8.4);':'transformed.x += 0.004 * sin(position.z*13.7+position.y*28.3-teaFlowTime*8.4);'));
+   s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+(splash?'transformed.y += 0.018 * sin(position.z*17.3+position.x*21.1-teaFlowTime*8.4);':'transformed.x += 0.004 * sin(position.z*13.7+position.y*28.3+teaFlowTime*8.4);'));
   };
   m.customProgramCacheKey=()=>splash?'tea-splash-motion-1':'tea-film-motion-1';
   m.needsUpdate=true;o.material=m;o.userData.webWater=true;o.castShadow=false;o.receiveShadow=false;

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {Reflector} from 'three/addons/objects/Reflector.js';
-import {installPond,installFallMotion} from './tea-water.js?v=20261215-water1';
+import {installPond,installFallMotion} from './tea-water.js?v=20261215-water2';
 const base=new URL('./pbr-v12/',import.meta.url);
 const texLoader=new THREE.TextureLoader(), cache=new Map();
 async function tex(name,kind){

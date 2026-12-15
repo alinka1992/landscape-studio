@@ -11,11 +11,11 @@ export function installKoi(root){
    const update=source=>{
     const m=source.clone();
     m.onBeforeCompile=s=>{
-     s.uniforms.koiTime=time;s.uniforms.koiLength={value:L};s.uniforms.koiPhase={value:seed*.27};
+     s.uniforms.koiTime=time;s.uniforms.koiLength={value:L};s.uniforms.koiPhase={value:seed*1.7};
      s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float koiTime;uniform float koiLength;uniform float koiPhase;');
-     s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat kw=pow(clamp((.19*koiLength-position.x)/(.78*koiLength),0.,1.),1.65);transformed.z-=koiLength*.11*kw*sin(position.x/koiLength*6.8-koiTime*8.4823001647-koiPhase);');
+     s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat kw=pow(clamp((.19*koiLength-position.x)/(.78*koiLength),0.,1.),1.65);transformed.z-=koiLength*.085*kw*sin(position.x/koiLength*6.8-koiTime*5.3407075111-koiPhase);');
     };
-    m.customProgramCacheKey=()=> 'tea-koi-swim-v1';m.needsUpdate=true;
+    m.customProgramCacheKey=()=> 'tea-koi-swim-v2';m.needsUpdate=true;
     return m;
    };
    mesh.material=Array.isArray(mesh.material)?mesh.material.map(update):update(mesh.material);
