@@ -403,17 +403,17 @@
     },
     {
       "id": "koi-pond",
-      "version": "20261215-seven-textured-koi",
+      "version": "20261215-lily-bank-49",
       "file": "web-assets/elements/tea_koi_pond.glb",
       "replace": [
         "V03 site foundation",
         "V03 water basin floor"
       ],
-      "label": "Семь карпов · кувшинки"
+      "label": "Пруд · 49 листьев кувшинок · без рыб"
     },
     {
       "id": "natural-garden",
-      "version": "20261215-natural-garden-gate",
+      "version": "20261215-shoreline-rocks",
       "file": "web-assets/elements/tea_natural_garden.glb",
       "replace": [
         "Bamboo grove 03",
@@ -452,7 +452,14 @@
         "V09 side garden rooting soil",
         "V09 side garden tree — rooted trunk and branches"
       ],
-      "label": "Растения · мокрые камни · водопад"
+      "label": "Камни у берега · мох"
+    },
+    {
+      "id": "roof-junctions",
+      "version": "20261215-roof-seams",
+      "file": "web-assets/elements/tea_roof_junctions.glb",
+      "replace": [],
+      "label": "Кровля · коньки и стыки"
     }
   ]
 }
