@@ -27,7 +27,7 @@ function resize(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.m
 function setMode(m){mode=m;sun.shadow.needsUpdate=true;const day=m==='day';scene.background.set(day?0xa9b8c2:0x273342);if(envs[m])scene.environment=envs[m];scene.environmentIntensity=day?.8:.48;hemi.intensity=day?.7:.15;sun.intensity=day?1.1:.12;fill.intensity=day?.15:.06;for(const [l,i] of originalLights)l.intensity=l.isDirectionalLight?0:(day?i*.05:i);for(const [mat,i] of emissives)mat.emissiveIntensity=day?i*.18:i;renderer.toneMappingExposure=day?1:1.12;$('exposure').value=renderer.toneMappingExposure;$('expVal').textContent=renderer.toneMappingExposure.toFixed(2);$('day').classList.toggle('active',day);$('night').classList.toggle('active',!day)}
 $('day').onclick=()=>setMode('day');$('night').onclick=()=>setMode('night');$('exposure').oninput=e=>{renderer.toneMappingExposure=+e.target.value;$('expVal').textContent=(+e.target.value).toFixed(2)};$('shadows').onchange=e=>{renderer.shadowMap.enabled=e.target.checked;sun.castShadow=e.target.checked;sun.shadow.needsUpdate=true};
 function stopWalk(){walking=false;controls.enabled=true;keys.clear();drag=null}
-const gardenViews=[{"position":[1,1.76,7.7],"target":[0.5,1.8,-2.1],"fov":44},{"position":[3,1.9,-2.1],"target":[5.45,2.15,-7.15],"fov":44},{"position":[3,2.4,5.7],"target":[5.7,-0.1,0.9],"fov":40},{"position":[16,25,18],"target":[0,0,0],"fov":37},{"position":[3,2.04,7.9],"target":[1.7,1.75,-3.8],"fov":46},{"position":[3.78,1.43,-6.36],"target":[5.88,1.45,-7.75],"fov":59}];
+const gardenViews=[{"position":[1,1.76,7.7],"target":[0.5,1.8,-2.1],"fov":44},{"position":[-10.55,1.88,-7.75],"target":[-8.05,1.12,2.2],"fov":58},{"position":[3,2.4,5.7],"target":[5.7,-0.1,0.9],"fov":40},{"position":[16,25,18],"target":[0,0,0],"fov":37},{"position":[3,2.04,7.9],"target":[1.7,1.75,-3.8],"fov":46},{"position":[3.78,1.43,-6.36],"target":[5.88,1.45,-7.75],"fov":59}];
 function setGardenView(v,i){
  stopWalk();const damping=controls.enableDamping;controls.enableDamping=false;controls.update();
  camera.position.fromArray(v.position);controls.target.fromArray(v.target);camera.fov=v.fov;
@@ -131,7 +131,7 @@ function trimOutsideFoundation(obj){
  obj.traverse(o=>{
   if(!o.isMesh)return;
   for(const m of Array.isArray(o.material)?o.material:[o.material]){
-   if(!m)continue;m.clippingPlanes=[outerFoundationPlane];m.clipShadows=true;m.needsUpdate=true;
+   if(!m)continue;m.clippingPlanes=[outerFoundationPlane,new THREE.Plane(new THREE.Vector3(1,0,0),11.66),new THREE.Plane(new THREE.Vector3(0,0,1),8.8)];m.clipShadows=true;m.needsUpdate=true;
   }
  });
 }
