@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {Reflector} from 'three/addons/objects/Reflector.js';
+import {installPond,installFallMotion} from './tea-water.js?v=20261215-water1';
 const base=new URL('./pbr-v12/',import.meta.url);
 const texLoader=new THREE.TextureLoader(), cache=new Map();
 async function tex(name,kind){
@@ -91,7 +92,7 @@ export async function applyWebMaterials(root,{water=true}={}){
   else return;
   changed.push(name);
  }catch(e){errors.push(name+': '+e.message);console.error('PBR transfer',name,e)}}));
- if(water)for(const o of new Set(ponds))pond(o);
+ if(water){for(const o of new Set(ponds)){try{installPond(o)}catch(e){console.warn('Water2 fallback',e);pond(o)}}window.courtyardWaterMotion=installFallMotion(root);}
  const report={materials:changed.length,names:[...new Set(changed)].sort(),errors,ponds:ponds.length};console.info('V12 web materials',report);
  if(water)window.courtyardMaterialReport=report;return report;
 }
