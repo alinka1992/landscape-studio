@@ -9,7 +9,9 @@
         "Acer palmatum — trunk",
         "Acer palmatum — crown"
       ],
-      "label": "Клён V14 · раскидистый бонсай"
+      "label": "Клён V14 · раскидистый бонсай",
+      "lowFile": "web-assets/lite/acer_v14_bonsai.glb",
+      "lowVersion": "20261209-acer-v14-master"
     },
     {
       "id": "tea-architecture",
@@ -406,7 +408,9 @@
         "West understory 018",
         "West understory 027"
       ],
-      "label": "Чайный домик · три чайные зоны · выровненные стены"
+      "label": "Чайный домик · три чайные зоны · выровненные стены",
+      "lowFile": "web-assets/lite/tea_house_architecture.glb",
+      "lowVersion": "20261215-aligned-architecture"
     },
     {
       "id": "koi-pond",
@@ -416,7 +420,9 @@
         "V03 site foundation",
         "V03 water basin floor"
       ],
-      "label": "Пруд · 49 листьев кувшинок · без рыб"
+      "label": "Пруд · 49 листьев кувшинок · без рыб",
+      "lowFile": "web-assets/lite/tea_koi_pond.glb",
+      "lowVersion": "20261215-lily-bank-49"
     },
     {
       "id": "natural-garden",
@@ -459,7 +465,23 @@
         "V09 side garden rooting soil",
         "V09 side garden tree — rooted trunk and branches"
       ],
-      "label": "Камни у берега · мох"
+      "label": "Камни у берега · мох",
+      "lowFile": "web-assets/lite/planting.glb",
+      "lowVersion": "20261215-shoreline-rocks",
+      "lowParts": [
+        {
+          "id": "willow",
+          "version": "1",
+          "replace": [],
+          "file": "web-assets/lite/willow.glb"
+        },
+        {
+          "id": "bamboo",
+          "version": "1",
+          "replace": [],
+          "file": "web-assets/lite/bamboo.glb"
+        }
+      ]
     },
     {
       "id": "roof-junctions",
@@ -467,6 +489,12 @@
       "file": "web-assets/elements/tea_roof_junctions.glb",
       "replace": [],
       "label": "Кровля · коньки и стыки"
+    },
+    {
+      "id": "tsuki",
+      "file": "web-assets/lite/tsuki.glb",
+      "replace": [],
+      "version": "1"
     }
   ]
 }
