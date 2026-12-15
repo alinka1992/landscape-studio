@@ -360,6 +360,16 @@
         "V11 upper left warm interior.005"
       ],
       "label": "Чайный домик · детализированный интерьер"
+    },
+    {
+      "id": "koi-pond",
+      "version": "20261215-koi-pond",
+      "file": "web-assets/elements/tea_koi_pond.glb",
+      "replace": [
+        "V03 site foundation",
+        "V03 water basin floor"
+      ],
+      "label": "Карпы кои · подводная среда"
     }
   ]
 }

@@ -10,6 +10,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {installKoi,updateKoi} from './web-assets/tea-koi.js?v=20261215-koi1';
 import {applyWebMaterials} from './web-assets/v12-web-materials.js?v=20261215-water1';
 const $=id=>document.getElementById(id);
 const MODEL='web-assets/courtyard_v12_web_fixed.glb?v=20261208-repair1';
@@ -88,6 +89,7 @@ async function refreshElements(){
     catch(e){if(!/^web-assets\/elements\/[a-zA-Z0-9_.-]+\.glb$/.test(file))throw e;gltf=await loader.loadAsync(upstream+file+'?v='+encodeURIComponent(entry.version));}
     const obj=gltf.scene;await applyWebMaterials(obj,{water:false});obj.name='element:'+entry.id;
     obj.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+    if(entry.id==='koi-pond'){window.courtyardKoiCount=installKoi(obj);updateKoi(obj,performance.now()/1000)}
     root.add(obj);elementLayers.set(entry.id,{obj,signature,replace:entry.replace,label:entry.label||entry.id});
     syncBaseVisibility();if(previous)disposeElement(previous.obj);
     window.courtyardElements.loads++;window.courtyardElements.versions[entry.id]=entry.version;updates++;
@@ -104,5 +106,5 @@ setInterval(refreshElements,30000);
 
 loader.load(MODEL,async gltf=>{try{root=gltf.scene;$('status').textContent='Перенос PBR-материалов…';const report=await applyWebMaterials(root);scene.add(root);indexBase(gltf);const seen=new Set();root.traverse(o=>{if(o.isMesh){o.castShadow=!o.userData.webWater;o.receiveShadow=!o.userData.webWater;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m)continue;if(m.transmission>0.5)o.castShadow=false;if(seen.has(m))continue;seen.add(m);if(m.emissive&&m.emissive.getHex()!==0)emissives.push([m,m.emissiveIntensity]);if(m.transmission>0.5)o.castShadow=false;}}if(o.isLight)originalLights.push([o,o.intensity]);});cams=gltf.cameras;setMode(mode);choose(4);$('fill').style.width='100%';$('status').textContent='3D-модель загружена · '+cams.length+' камер · PBR '+report.materials+(report.errors.length?' · ошибки '+report.errors.length:'');window.courtyardReady=true;refreshElements();}catch(e){$('status').textContent='Ошибка PBR: '+e.message;console.error(e)}},e=>{$('status').textContent='Загрузка 3D: '+(e.loaded/1048576).toFixed(1)+' МБ'+(e.total?' / '+(e.total/1048576).toFixed(1)+' МБ':'');if(e.total)$('fill').style.width=(e.loaded/e.total*100)+'%'},e=>{$('status').textContent='Ошибка загрузки 3D: '+(e.message||e.error||e.type||'неизвестная ошибка');console.error(e)});
 renderer.domElement.addEventListener('webglcontextlost',e=>{$('status').textContent='Потерян контекст WebGL. Перезагрузи страницу.'});
-function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta());if(walking){const dir=camera.getWorldDirection(new THREE.Vector3());dir.y=0;dir.normalize();const right=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0));let a=0,b=0;if(keys.has('KeyW')||keys.has('ArrowUp'))a++;if(keys.has('KeyS')||keys.has('ArrowDown'))a--;if(keys.has('KeyD')||keys.has('ArrowRight'))b++;if(keys.has('KeyA')||keys.has('ArrowLeft'))b--;camera.position.addScaledVector(dir,a*dt*2).addScaledVector(right,b*dt*2)}else controls.update();renderer.render(scene,camera)}frame();
+function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta());if(walking){const dir=camera.getWorldDirection(new THREE.Vector3());dir.y=0;dir.normalize();const right=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0));let a=0,b=0;if(keys.has('KeyW')||keys.has('ArrowUp'))a++;if(keys.has('KeyS')||keys.has('ArrowDown'))a--;if(keys.has('KeyD')||keys.has('ArrowRight'))b++;if(keys.has('KeyA')||keys.has('ArrowLeft'))b--;camera.position.addScaledVector(dir,a*dt*2).addScaledVector(right,b*dt*2)}else controls.update();updateKoi(elementLayers.get('koi-pond')?.obj,performance.now()/1000);renderer.render(scene,camera)}frame();
 </script></body></html>
