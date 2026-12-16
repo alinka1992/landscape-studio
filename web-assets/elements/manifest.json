@@ -406,9 +406,64 @@
         "West grass tuft 056",
         "West understory 009",
         "West understory 018",
-        "West understory 027"
+        "West understory 027",
+        "V03 wall sconce 00",
+        "V03 wall sconce 01",
+        "V03 wall sconce 02",
+        "V03 wall sconce 03",
+        "V03 wall sconce 04",
+        "V12.5 sofa foot 0_0",
+        "V12.5 sofa foot 0_1",
+        "V12.5 sofa foot 0_2",
+        "V12.5 sofa foot 0_3",
+        "V12.5 sofa foot 1_0",
+        "V12.5 sofa foot 1_1",
+        "V12.5 sofa foot 1_2",
+        "V12.5 sofa foot 1_3",
+        "V12.5 sofa foot 2_0",
+        "V12.5 sofa foot 2_1",
+        "V12.5 sofa foot 2_2",
+        "V12.5 sofa foot 2_3",
+        "V12.5 sofa foot 3_0",
+        "V12.5 sofa foot 3_1",
+        "V12.5 sofa foot 3_2",
+        "V12.5 sofa foot 3_3",
+        "V12.5 table recessed plinth 0",
+        "V12.5 table recessed plinth 1",
+        "V12.5 table recessed plinth 2",
+        "V12.5 table recessed plinth 3",
+        "V12.5 welt | V03 sofa back 0 perimeter",
+        "V12.5 welt | V03 sofa back 1 perimeter",
+        "V12.5 welt | V03 sofa back 2 perimeter",
+        "V12.5 welt | V03 sofa back 3 perimeter",
+        "V12.5 welt | V03 sofa base 0 perimeter",
+        "V12.5 welt | V03 sofa base 1 perimeter",
+        "V12.5 welt | V03 sofa base 2 perimeter",
+        "V12.5 welt | V03 sofa base 3 perimeter",
+        "V12.5 welt | V03 sofa cushion 0_0 perimeter",
+        "V12.5 welt | V03 sofa cushion 0_1 perimeter",
+        "V12.5 welt | V03 sofa cushion 0_2 perimeter",
+        "V12.5 welt | V03 sofa cushion 1_0 perimeter",
+        "V12.5 welt | V03 sofa cushion 1_1 perimeter",
+        "V12.5 welt | V03 sofa cushion 1_2 perimeter",
+        "V12.5 welt | V03 sofa cushion 2_0 perimeter",
+        "V12.5 welt | V03 sofa cushion 2_1 perimeter",
+        "V12.5 welt | V03 sofa cushion 2_2 perimeter",
+        "V12.5 welt | V03 sofa cushion 3_0 perimeter",
+        "V12.5 welt | V03 sofa cushion 3_1 perimeter",
+        "V12.5 welt | V03 sofa cushion 3_2 perimeter",
+        "V12.5 welt | V08 upholstered pillow 0_0",
+        "V12.5 welt | V08 upholstered pillow 0_1",
+        "V12.5 welt | V08 upholstered pillow 1_0",
+        "V12.5 welt | V08 upholstered pillow 1_1",
+        "V12.5 welt | V08 upholstered pillow 2_0",
+        "V12.5 welt | V08 upholstered pillow 2_1",
+        "V12.5 welt | V08 upholstered pillow 3_0",
+        "V12.5 welt | V08 upholstered pillow 3_1"
       ],
-      "label": "Чайный домик · три чайные зоны · выровненные стены"
+      "label": "Чайный домик · три чайные зоны · выровненные стены",
+      "lowFile": "web-assets/lite/tea-architecture18.glb",
+      "lowVersion": "20261215-aligned-architecture-path"
     },
     {
       "id": "koi-pond",
@@ -418,7 +473,9 @@
         "V03 site foundation",
         "V03 water basin floor"
       ],
-      "label": "Пруд · кувшинки"
+      "label": "Пруд · кувшинки",
+      "lowFile": "web-assets/lite/koi-pond18.glb",
+      "lowVersion": "20261215-lily-pads-raised"
     },
     {
       "id": "natural-garden",
@@ -891,7 +948,9 @@
         "West understory 032",
         "West understory 033"
       ],
-      "label": "Сад · единая платформа · симметричная дорожка"
+      "label": "Сад · единая платформа · симметричная дорожка",
+      "lowFile": "web-assets/lite/natural-garden18.glb",
+      "lowVersion": "20261215-composed-garden-platform"
     },
     {
       "id": "roof-junctions",
@@ -899,6 +958,27 @@
       "file": "web-assets/elements/tea_roof_junctions.glb",
       "replace": [],
       "label": "Кровля · коньки и стыки"
+    },
+    {
+      "id": "acer_growth18",
+      "version": "18",
+      "file": "web-assets/lite/acer_growth18.glb",
+      "replace": [],
+      "label": "Клён · молодые побеги"
+    },
+    {
+      "id": "roji18",
+      "version": "18",
+      "file": "web-assets/lite/roji18.glb",
+      "replace": [],
+      "label": "Галька, осока, карниз и линейный свет"
+    },
+    {
+      "id": "tsuki",
+      "version": "18",
+      "file": "web-assets/lite/tsuki.glb",
+      "replace": [],
+      "label": "Луна над горами"
     }
   ]
 }
